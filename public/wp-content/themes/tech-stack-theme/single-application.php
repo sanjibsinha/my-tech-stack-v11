@@ -1,67 +1,70 @@
 <?php
 /**
- * The template for displaying all single application posts.
- *
- * @package My_Tech_Stack
+ * Single Application Template
  */
 
 get_header();
 ?>
 
-<main id="primary" class="site-main application-main">
-    <div class="container" style="max-width: 800px; margin: 0 auto; padding: 2rem 20px;">
+<main id="primary" class="site-main">
+
+    <div class="container single-content-container">
 
         <?php
         while ( have_posts() ) :
             the_post();
-            ?>
+
+            $download_url   = get_post_meta( get_the_ID(), 'download_url', true );
+            $button_text    = get_post_meta( get_the_ID(), 'button_text', true );
+            $download_url_2 = get_post_meta( get_the_ID(), 'download_url_2', true );
+            $button_text_2  = get_post_meta( get_the_ID(), 'button_text_2', true );
+            $app_version    = get_post_meta( get_the_ID(), 'app_version', true );
+        ?>
 
             <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-                
-                <header class="entry-header" style="margin-bottom: 2rem;">
-                    <?php the_title( '<h1 class="entry-title" style="font-size: 2.5rem; color: #1a1a1a; margin-bottom: 1rem;">', '</h1>' ); ?>
+
+                <header class="entry-header single-entry-header">
+                    <?php the_title( '<h1 class="entry-title single-entry-title">', '</h1>' ); ?>
                 </header>
 
                 <?php if ( has_post_thumbnail() ) : ?>
-                    <div class="app-featured-image" style="margin-bottom: 2rem;">
-                        <?php the_post_thumbnail( 'full', array( 'style' => 'width: 100%; height: auto; max-width: 800px;' ) ); ?>
+                    <div class="app-featured-image single-featured-image">
+                        <?php the_post_thumbnail( 'large' ); ?>
                     </div>
                 <?php endif; ?>
 
-                <div class="entry-content" style="line-height: 1.8; color: #444; font-size: 1.1rem;">
+                <div class="entry-content single-entry-content">
                     <?php the_content(); ?>
                 </div>
 
-                <!-- Custom Field Logic: Multiple Downloads & Custom Texts -->
-                <?php 
-                $download_url = get_post_meta( get_the_ID(), 'download_url', true );
-                $button_text = get_post_meta( get_the_ID(), 'button_text', true ) ?: 'Download Application';
-                
-                $download_url_2 = get_post_meta( get_the_ID(), 'download_url_2', true );
-                $button_text_2 = get_post_meta( get_the_ID(), 'button_text_2', true ) ?: 'Download Plugin';
+                <?php if ( $download_url || $download_url_2 || $app_version ) : ?>
+                    <div class="application-action-buttons single-action-buttons">
 
-                $app_version = get_post_meta( get_the_ID(), 'app_version', true );
-                
-                if ( ! empty( $download_url ) ) : 
-                ?>
-                    <div class="application-action-buttons" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #eaeaea; display: flex; flex-wrap: wrap; align-items: center; gap: 15px;">
-                        
-                        <!-- Primary Button (e.g., Theme) -->
-                        <a href="<?php echo esc_url( $download_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-download" style="display: inline-block; background-color: #e91e63; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold; transition: opacity 0.3s ease;">
-                            <?php echo esc_html( $button_text ); ?>
-                        </a>
-
-                        <!-- Secondary Button (e.g., Plugin) -->
-                        <?php if ( ! empty( $download_url_2 ) ) : ?>
-                            <a href="<?php echo esc_url( $download_url_2 ); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-download-secondary" style="display: inline-block; background-color: #1a1a1a; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold; transition: opacity 0.3s ease;">
-                                <?php echo esc_html( $button_text_2 ); ?>
+                        <?php if ( $download_url ) : ?>
+                            <a
+                                href="<?php echo esc_url( $download_url ); ?>"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-download"
+                            >
+                                <?php echo esc_html( $button_text ? $button_text : 'Download' ); ?>
                             </a>
                         <?php endif; ?>
-                        
-                        <!-- Version Badge -->
-                        <?php if ( ! empty( $app_version ) ) : ?>
-                            <span class="app-version-badge" style="background-color: #f4f4f4; color: #1a1a1a; padding: 6px 12px; border-radius: 4px; font-size: 0.9rem; font-weight: bold; border: 1px solid #ccc;">
-                                Version: <?php echo esc_html( $app_version ); ?>
+
+                        <?php if ( $download_url_2 ) : ?>
+                            <a
+                                href="<?php echo esc_url( $download_url_2 ); ?>"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-download-secondary"
+                            >
+                                <?php echo esc_html( $button_text_2 ? $button_text_2 : 'View Source' ); ?>
+                            </a>
+                        <?php endif; ?>
+
+                        <?php if ( $app_version ) : ?>
+                            <span class="app-version-badge">
+                                Version <?php echo esc_html( $app_version ); ?>
                             </span>
                         <?php endif; ?>
 
@@ -73,6 +76,9 @@ get_header();
         <?php endwhile; ?>
 
     </div>
+
 </main>
 
-<?php get_footer(); ?>
+<?php
+get_footer();
+?>
