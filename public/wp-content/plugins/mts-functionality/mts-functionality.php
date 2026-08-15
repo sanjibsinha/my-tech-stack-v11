@@ -16,30 +16,69 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 1. Register Custom Post Types
  * --------------------------------------------------------- */
 function mts_register_custom_post_types() {
+
     // Repository CPT
     register_post_type( 'repository', array(
-        'labels'      => array(
+        'labels' => array(
             'name'          => 'Repositories',
             'singular_name' => 'Repository',
+            'menu_name'     => 'Repositories',
+            'add_new'       => 'Add New',
+            'add_new_item'  => 'Add New Repository',
+            'edit_item'     => 'Edit Repository',
+            'view_item'     => 'View Repository',
+            'all_items'     => 'All Repositories',
+            'search_items'  => 'Search Repositories',
+            'not_found'     => 'No repositories found.',
         ),
-        'public'      => true,
-        'has_archive' => true,
-        'supports'    => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
-        'menu_icon'   => 'dashicons-editor-code',
+        'public'       => true,
+        'has_archive'  => true,
+        'show_in_rest' => true,
+        'menu_icon'    => 'dashicons-media-code',
+        'supports'     => array(
+            'title',
+            'editor',
+            'thumbnail',
+            'excerpt',
+            'custom-fields',
+        ),
+        'rewrite'      => array(
+            'slug' => 'repositories',
+        ),
     ));
+
 
     // Application CPT
     register_post_type( 'application', array(
-        'labels'      => array(
+        'labels' => array(
             'name'          => 'Applications',
             'singular_name' => 'Application',
+            'menu_name'     => 'Applications',
+            'add_new'       => 'Add New',
+            'add_new_item'  => 'Add New Application',
+            'edit_item'     => 'Edit Application',
+            'view_item'     => 'View Application',
+            'all_items'     => 'All Applications',
+            'search_items'  => 'Search Applications',
+            'not_found'     => 'No applications found.',
         ),
-        'public'      => true,
-        'has_archive' => true,
-        'supports'    => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
-        'menu_icon'   => 'dashicons-download',
+        'public'       => true,
+        'has_archive'  => true,
+        'show_in_rest' => true,
+        'menu_icon'    => 'dashicons-download',
+        'supports'     => array(
+            'title',
+            'editor',
+            'thumbnail',
+            'excerpt',
+            'custom-fields',
+        ),
+        'rewrite'      => array(
+            'slug' => 'applications',
+        ),
     ));
 }
+
 add_action( 'init', 'mts_register_custom_post_types' );
 
 /* ---------------------------------------------------------
