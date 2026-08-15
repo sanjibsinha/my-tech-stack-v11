@@ -55,29 +55,7 @@ add_action( 'after_setup_theme', 'techstack_register_menus' );
 /**
  * Enable SVG Uploads in WordPress Media Library
  */
-function mts_allow_svg_uploads( $mimes ) {
-
-    $mimes['svg'] = 'image/svg+xml';
-
-    return $mimes;
-}
-add_filter( 'upload_mimes', 'mts_allow_svg_uploads' );
-
-
-/**
- * Fix SVG display rendering in the Media Library grid
- */
-function mts_fix_svg_media_display() {
-
-    echo '<style type="text/css">
-        .attachment-266x266,
-        .thumbnail img {
-            width: 100% !important;
-            height: auto !important;
-        }
-    </style>';
-}
-add_action( 'admin_head', 'mts_fix_svg_media_display' );
+// removed for brevity on 15 August
 
 
 /**

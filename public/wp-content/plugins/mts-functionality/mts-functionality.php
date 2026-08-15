@@ -241,3 +241,34 @@ function mts_contact_form_shortcode() {
     <?php
     return ob_get_clean();
 }
+
+/* ---------------------------------------------------------
+ * 5. SVG Upload Support
+ * --------------------------------------------------------- */
+
+/**
+ * Enable SVG uploads in the WordPress Media Library.
+ */
+function mts_allow_svg_uploads( $mimes ) {
+
+    $mimes['svg'] = 'image/svg+xml';
+
+    return $mimes;
+}
+add_filter( 'upload_mimes', 'mts_allow_svg_uploads' );
+
+
+/**
+ * Fix SVG display rendering in the Media Library grid.
+ */
+function mts_fix_svg_media_display() {
+
+    echo '<style type="text/css">
+        .attachment-266x266,
+        .thumbnail img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>';
+}
+add_action( 'admin_head', 'mts_fix_svg_media_display' );
