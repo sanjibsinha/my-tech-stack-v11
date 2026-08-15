@@ -37,7 +37,7 @@ function techstack_enqueue_assets() {
         wp_get_theme()->get( 'Version' )
     );
 
-    // We will enqueue local fonts and custom JS here later
+    // Theme assets are intentionally kept minimal.
 }
 add_action( 'wp_enqueue_scripts', 'techstack_enqueue_assets' );
 
