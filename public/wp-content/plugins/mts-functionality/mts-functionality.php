@@ -177,38 +177,48 @@ function mts_contact_form_shortcode() {
     $message_status = '';
 
     // Handle form submission
-    if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['mts_contact_submit'])) {
-        // Verify security nonce
-        if (isset($_POST['_wpnonce']) && wp_verify_nonce($_POST['_wpnonce'], 'mts_contact_nonce')) {
-            
-            // Sanitize inputs
-            $name = sanitize_text_field($_POST['mts_name']);
-            $email = sanitize_email($_POST['mts_email']);
-            $message = sanitize_textarea_field($_POST['mts_message']);
+    if ( $_SERVER['REQUEST_METHOD'] == 'POST' && isset( $_POST['mts_contact_submit'] ) ) {
 
-            if (!empty($name) && !empty($email) && !empty($message) && is_email($email)) {
-                
+        // Verify security nonce
+        if (
+            isset( $_POST['_wpnonce'] ) &&
+            wp_verify_nonce( $_POST['_wpnonce'], 'mts_contact_nonce' )
+        ) {
+
+            // Sanitize inputs
+            $name    = sanitize_text_field( $_POST['mts_name'] );
+            $email   = sanitize_email( $_POST['mts_email'] );
+            $message = sanitize_textarea_field( $_POST['mts_message'] );
+
+            if (
+                ! empty( $name ) &&
+                ! empty( $email ) &&
+                ! empty( $message ) &&
+                is_email( $email )
+            ) {
+
                 // Email Setup
-                $to = 'sanjibdebsinha@gmail.com';
+                $to      = 'sanjibdebsinha@gmail.com';
                 $subject = 'New Contact Message from sanjibsinha.in';
-                
+
                 // Use the server domain for "From" to prevent spam blocking by the host
                 $headers = array(
                     'Content-Type: text/html; charset=UTF-8',
-                    'From: ' . $name . ' <wordpress@sanjibsinha.in>', 
-                    'Reply-To: ' . $email
+                    'From: ' . $name . ' <wordpress@sanjibsinha.in>',
+                    'Reply-To: ' . $email,
                 );
-                
+
                 $body = "<strong>Name:</strong> $name<br><strong>Email:</strong> $email<br><br><strong>Message:</strong><br>$message";
 
                 // Send Email
-                if (wp_mail($to, $subject, $body, $headers)) {
-                    $message_status = '<div style="color: #155724; background-color: #d4edda; padding: 15px; border-radius: 4px; margin-bottom: 20px;">Thank you! Your message has been sent successfully.</div>';
+                if ( wp_mail( $to, $subject, $body, $headers ) ) {
+                    $message_status = '<div class="mts-contact-success">Thank you! Your message has been sent successfully.</div>';
                 } else {
-                    $message_status = '<div style="color: #721c24; background-color: #f8d7da; padding: 15px; border-radius: 4px; margin-bottom: 20px;">There was an error sending your message from the server. Please try again.</div>';
+                    $message_status = '<div class="mts-contact-error">There was an error sending your message from the server. Please try again.</div>';
                 }
+
             } else {
-                $message_status = '<div style="color: #721c24; background-color: #f8d7da; padding: 15px; border-radius: 4px; margin-bottom: 20px;">Please fill in all fields correctly.</div>';
+                $message_status = '<div class="mts-contact-error">Please fill in all fields correctly.</div>';
             }
         }
     }
@@ -216,31 +226,59 @@ function mts_contact_form_shortcode() {
     // Display Form output
     echo $message_status;
     ?>
-    <div class="mts-contact-form-container" style="max-width: 600px; margin: 0 auto; background: #f4f4f4; padding: 30px; border-radius: 8px; border: 1px solid #eaeaea;">
-        <form action="<?php echo esc_url($_SERVER['REQUEST_URI']); ?>" method="post">
-            <?php wp_nonce_field('mts_contact_nonce'); ?>
-            
-            <div style="margin-bottom: 15px;">
-                <label for="mts_name" style="display: block; margin-bottom: 5px; font-weight: bold; color: #1a1a1a;">Your Name</label>
-                <input type="text" id="mts_name" name="mts_name" required style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit;">
+
+    <div class="mts-contact-form-container">
+
+        <form action="<?php echo esc_url( $_SERVER['REQUEST_URI'] ); ?>" method="post">
+
+            <?php wp_nonce_field( 'mts_contact_nonce' ); ?>
+
+            <div class="mts-contact-field">
+                <label for="mts_name">Your Name</label>
+                <input
+                    type="text"
+                    id="mts_name"
+                    name="mts_name"
+                    required
+                >
             </div>
-            
-            <div style="margin-bottom: 15px;">
-                <label for="mts_email" style="display: block; margin-bottom: 5px; font-weight: bold; color: #1a1a1a;">Your Email</label>
-                <input type="email" id="mts_email" name="mts_email" required style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit;">
+
+            <div class="mts-contact-field">
+                <label for="mts_email">Your Email</label>
+                <input
+                    type="email"
+                    id="mts_email"
+                    name="mts_email"
+                    required
+                >
             </div>
-            
-            <div style="margin-bottom: 20px;">
-                <label for="mts_message" style="display: block; margin-bottom: 5px; font-weight: bold; color: #1a1a1a;">Your Message</label>
-                <textarea id="mts_message" name="mts_message" rows="5" required style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit; resize: vertical;"></textarea>
+
+            <div class="mts-contact-field mts-contact-message-field">
+                <label for="mts_message">Your Message</label>
+                <textarea
+                    id="mts_message"
+                    name="mts_message"
+                    rows="5"
+                    required
+                ></textarea>
             </div>
-            
-            <button type="submit" name="mts_contact_submit" style="background-color: #e91e63; color: white; padding: 12px 24px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: opacity 0.3s ease; width: 100%; font-size: 1.1rem;">Send Message</button>
+
+            <button
+                type="submit"
+                name="mts_contact_submit"
+                class="mts-contact-submit"
+            >
+                Send Message
+            </button>
+
         </form>
+
     </div>
+
     <?php
     return ob_get_clean();
 }
+
 
 /* ---------------------------------------------------------
  * 5. SVG Upload Support

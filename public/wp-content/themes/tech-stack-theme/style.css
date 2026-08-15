@@ -1081,3 +1081,78 @@ img {
 
 
 
+/* ---------------------------------------------------------
+   Contact Form
+   --------------------------------------------------------- */
+
+.mts-contact-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #f4f4f4;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+}
+
+.mts-contact-field {
+    margin-bottom: 15px;
+}
+
+.mts-contact-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+.mts-contact-field input,
+.mts-contact-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.mts-contact-message-field {
+    margin-bottom: 20px;
+}
+
+.mts-contact-field textarea {
+    resize: vertical;
+}
+
+.mts-contact-submit {
+    background-color: #e91e63;
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.mts-contact-submit:hover {
+    opacity: 0.85;
+}
+
+.mts-contact-success {
+    color: #155724;
+    background-color: #d4edda;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.mts-contact-error {
+    color: #721c24;
+    background-color: #f8d7da;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
