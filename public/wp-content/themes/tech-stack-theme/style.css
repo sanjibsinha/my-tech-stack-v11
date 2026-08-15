@@ -141,7 +141,7 @@ img {
 .techstack-grid {
     display: grid;
     /* Creates a responsive grid that automatically adds columns as screen widens */
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 2rem;
     align-items: start;
     padding-top: 2rem;
@@ -306,11 +306,12 @@ img {
 /* Post Navigation Formatting */
 .post-navigation {
     max-width: 800px;
-    margin: 3rem auto;
+    margin: 2rem auto;
     display: flex;
     justify-content: space-between;
     border-top: 1px solid #eaeaea;
     padding-top: 1.5rem;
+    padding-bottom: 2rem;
 }
 
 .post-navigation a {
@@ -371,7 +372,7 @@ img {
 
 .blog-archive-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
     gap: 2rem;
     margin-bottom: 3rem;
 }
@@ -461,7 +462,7 @@ img {
 .repo-archive-grid {
     display: grid;
     /* Slightly wider columns than the blog for better text flow */
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
     gap: 1.5rem;
     margin-bottom: 3rem;
 }
@@ -535,7 +536,7 @@ img {
    ========================================================================== */
 .app-archive-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 2rem;
     margin-bottom: 3rem;
 }
@@ -1096,8 +1097,5 @@ img {
     font-weight: bold;
 }
 
-.post-navigation {
-    margin-top: 2rem;
-    padding-bottom: 2rem;
-}
+
 
