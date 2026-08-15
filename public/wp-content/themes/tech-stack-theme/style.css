@@ -345,6 +345,15 @@ img {
     color: var(--primary-color);
 }
 
+@media (max-width: 767px) {
+
+    .main-navigation ul {
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+    }
+
+}
+
 /* ==========================================================================
    10. Blog Archive Layout (home.php)
    ========================================================================== */
@@ -1003,5 +1012,41 @@ img {
     font-size: 0.9rem;
     font-weight: bold;
     border: 1px solid #ccc;
+}
+
+/* ---------------------------------------------------------
+   Footer
+   --------------------------------------------------------- */
+
+.site-footer {
+    padding: 3rem 20px;
+    border-top: 1px solid #eaeaea;
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.footer-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-menu-list a {
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.footer-menu-list a:hover {
+    color: #e91e63;
+}
+
+.site-info {
+    color: #777;
+    font-size: 0.9rem;
 }
 
