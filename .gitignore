@@ -1,0 +1,6 @@
+.ddev/.global_commands/
+public/wp-content/uploads/
+public/wp-content/cache/
+public/wp-content/upgrade/
+public/wp-content/debug.log
+.DS_Store
