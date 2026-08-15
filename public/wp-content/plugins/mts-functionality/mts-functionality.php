@@ -172,66 +172,49 @@ add_action( 'save_post', 'mts_save_meta_box_data' );
  * --------------------------------------------------------- */
 add_shortcode('mts_contact', 'mts_contact_form_shortcode');
 
+/* ---------------------------------------------------------
+ * 4. Contact Form
+ * --------------------------------------------------------- */
+
+add_shortcode( 'mts_contact', 'mts_contact_form_shortcode' );
+
+/**
+ * Display the contact form.
+ */
 function mts_contact_form_shortcode() {
-    ob_start();
+
     $message_status = '';
 
-    // Handle form submission
-    if ( $_SERVER['REQUEST_METHOD'] == 'POST' && isset( $_POST['mts_contact_submit'] ) ) {
+    if ( isset( $_GET['mts_contact_status'] ) ) {
 
-        // Verify security nonce
-        if (
-            isset( $_POST['_wpnonce'] ) &&
-            wp_verify_nonce( $_POST['_wpnonce'], 'mts_contact_nonce' )
-        ) {
+        $status = sanitize_key( wp_unslash( $_GET['mts_contact_status'] ) );
 
-            // Sanitize inputs
-            $name    = sanitize_text_field( $_POST['mts_name'] );
-            $email   = sanitize_email( $_POST['mts_email'] );
-            $message = sanitize_textarea_field( $_POST['mts_message'] );
-
-            if (
-                ! empty( $name ) &&
-                ! empty( $email ) &&
-                ! empty( $message ) &&
-                is_email( $email )
-            ) {
-
-                // Email Setup
-                $to      = 'sanjibdebsinha@gmail.com';
-                $subject = 'New Contact Message from sanjibsinha.in';
-
-                // Use the server domain for "From" to prevent spam blocking by the host
-                $headers = array(
-                    'Content-Type: text/html; charset=UTF-8',
-                    'From: ' . $name . ' <wordpress@sanjibsinha.in>',
-                    'Reply-To: ' . $email,
-                );
-
-                $body = "<strong>Name:</strong> $name<br><strong>Email:</strong> $email<br><br><strong>Message:</strong><br>$message";
-
-                // Send Email
-                if ( wp_mail( $to, $subject, $body, $headers ) ) {
-                    $message_status = '<div class="mts-contact-success">Thank you! Your message has been sent successfully.</div>';
-                } else {
-                    $message_status = '<div class="mts-contact-error">There was an error sending your message from the server. Please try again.</div>';
-                }
-
-            } else {
-                $message_status = '<div class="mts-contact-error">Please fill in all fields correctly.</div>';
-            }
+        if ( 'success' === $status ) {
+            $message_status = '<div class="mts-contact-success">Thank you! Your message has been sent successfully.</div>';
+        } elseif ( 'error' === $status ) {
+            $message_status = '<div class="mts-contact-error">There was an error sending your message from the server. Please try again.</div>';
+        } elseif ( 'invalid' === $status ) {
+            $message_status = '<div class="mts-contact-error">Please fill in all fields correctly.</div>';
+        } elseif ( 'security' === $status ) {
+            $message_status = '<div class="mts-contact-error">The security check failed. Please try again.</div>';
         }
     }
 
-    // Display Form output
+    ob_start();
+
     echo $message_status;
     ?>
 
     <div class="mts-contact-form-container">
 
-        <form action="<?php echo esc_url( $_SERVER['REQUEST_URI'] ); ?>" method="post">
+        <form
+            action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
+            method="post"
+        >
 
-            <?php wp_nonce_field( 'mts_contact_nonce' ); ?>
+            <input type="hidden" name="action" value="mts_contact_submit">
+
+            <?php wp_nonce_field( 'mts_contact_nonce', 'mts_contact_nonce' ); ?>
 
             <div class="mts-contact-field">
                 <label for="mts_name">Your Name</label>
@@ -276,8 +259,105 @@ function mts_contact_form_shortcode() {
     </div>
 
     <?php
+
     return ob_get_clean();
 }
+
+
+/**
+ * Process contact form submissions.
+ */
+function mts_process_contact_form() {
+
+    if (
+        ! isset( $_POST['mts_contact_nonce'] ) ||
+        ! wp_verify_nonce(
+            sanitize_text_field( wp_unslash( $_POST['mts_contact_nonce'] ) ),
+            'mts_contact_nonce'
+        )
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'mts_contact_status',
+                'security',
+                wp_get_referer() ?: home_url( '/' )
+            )
+        );
+        exit;
+    }
+
+    $name = isset( $_POST['mts_name'] )
+        ? sanitize_text_field( wp_unslash( $_POST['mts_name'] ) )
+        : '';
+
+    $email = isset( $_POST['mts_email'] )
+        ? sanitize_email( wp_unslash( $_POST['mts_email'] ) )
+        : '';
+
+    $message = isset( $_POST['mts_message'] )
+        ? sanitize_textarea_field( wp_unslash( $_POST['mts_message'] ) )
+        : '';
+
+    if (
+        empty( $name ) ||
+        empty( $message ) ||
+        ! is_email( $email )
+    ) {
+        wp_safe_redirect(
+            add_query_arg(
+                'mts_contact_status',
+                'invalid',
+                wp_get_referer() ?: home_url( '/' )
+            )
+        );
+        exit;
+    }
+
+    $to      = 'sanjibdebsinha@gmail.com';
+    $subject = 'New Contact Message from sanjibsinha.in';
+
+    $headers = array(
+        'Content-Type: text/html; charset=UTF-8',
+        'From: ' . $name . ' <wordpress@sanjibsinha.in>',
+        'Reply-To: ' . $email,
+    );
+
+    $body = sprintf(
+        '<strong>Name:</strong> %s<br><strong>Email:</strong> %s<br><br><strong>Message:</strong><br>%s',
+        esc_html( $name ),
+        esc_html( $email ),
+        nl2br( esc_html( $message ) )
+    );
+
+    $sent = wp_mail(
+        $to,
+        $subject,
+        $body,
+        $headers
+    );
+
+    $status = $sent ? 'success' : 'error';
+
+    wp_safe_redirect(
+        add_query_arg(
+            'mts_contact_status',
+            $status,
+            wp_get_referer() ?: home_url( '/' )
+        )
+    );
+
+    exit;
+}
+
+add_action(
+    'admin_post_mts_contact_submit',
+    'mts_process_contact_form'
+);
+
+add_action(
+    'admin_post_nopriv_mts_contact_submit',
+    'mts_process_contact_form'
+);
 
 
 /* ---------------------------------------------------------
