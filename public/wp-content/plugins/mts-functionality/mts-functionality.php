@@ -375,6 +375,59 @@ function mts_allow_svg_uploads( $mimes ) {
 }
 add_filter( 'upload_mimes', 'mts_allow_svg_uploads' );
 
+/**
+ * Validate SVG uploads before WordPress accepts them.
+ *
+ * Reject SVG files containing executable or external content.
+ */
+function mts_validate_svg_upload( $file ) {
+
+    if ( empty( $file['name'] ) ) {
+        return $file;
+    }
+
+    $extension = strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) );
+
+    if ( 'svg' !== $extension || empty( $file['tmp_name'] ) ) {
+        return $file;
+    }
+
+    $svg = file_get_contents( $file['tmp_name'] );
+
+    if ( false === $svg ) {
+        $file['error'] = __( 'Unable to read the SVG file.', 'mts-functionality' );
+        return $file;
+    }
+
+    /*
+     * Reject XML features and SVG elements that can introduce
+     * scripts, external resources, or embedded documents.
+     */
+    $dangerous_patterns = array(
+        '/<\s*script\b/i',
+        '/<\s*foreignObject\b/i',
+        '/\bon[a-z]+\s*=/i',
+        '/\bhref\s*=\s*["\']\s*(?:https?:|javascript:|data:)/i',
+        '/\bxlink:href\s*=\s*["\']\s*(?:https?:|javascript:|data:)/i',
+        '/<!DOCTYPE\b/i',
+        '/<!ENTITY\b/i',
+    );
+
+    foreach ( $dangerous_patterns as $pattern ) {
+        if ( preg_match( $pattern, $svg ) ) {
+            $file['error'] = __(
+                'This SVG contains unsupported or potentially unsafe content.',
+                'mts-functionality'
+            );
+
+            return $file;
+        }
+    }
+
+    return $file;
+}
+add_filter( 'wp_handle_upload_prefilter', 'mts_validate_svg_upload' );
+
 
 /**
  * Fix SVG display rendering in the Media Library grid.

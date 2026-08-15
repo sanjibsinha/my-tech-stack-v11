@@ -40,7 +40,7 @@
                     <div class="entry-thumbnail single-featured-image">
                         <?php
                         the_post_thumbnail(
-                            'full',
+                            'large',
                             array(
                                 'class' => 'single-featured-image-img',
                             )
