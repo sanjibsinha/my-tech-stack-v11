@@ -1054,24 +1054,6 @@ img {
 /* ---------------------------------------------------------
    Generic Single Post
    --------------------------------------------------------- */
-
-.entry-label {
-    display: inline-block;
-    background-color: #1a1a1a;
-    color: #fff;
-    padding: 4px 8px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    border-radius: 4px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-.entry-meta {
-    color: #777;
-    font-size: 0.9rem;
-}
-
 .single-featured-image-img {
     width: 100%;
     height: auto;
